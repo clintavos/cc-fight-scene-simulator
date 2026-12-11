@@ -1,14 +1,13 @@
 # C&C Fight Scene Simulator
 
-A browser-based prototype for staging short 2D fight and shooting scenes and drafting prompts for Google Flow.
+A browser-based guided scene planner for building short 2D fight and shooting sequences and preparing prompts for Google Flow.
 
-## Current prototype
+## Guided workflow
 
-- Choose a hand-to-hand or shooting scene.
-- Preview punch, kick, block, dodge, counter, throw, aim, shoot, reload, and cover actions.
-- Change character labels, scene duration, and camera framing.
-- Drag the two placeholder fighters to reposition them.
-- Build a simple shot list and copy a Google Flow prompt.
+1. **Setup:** Choose hand-to-hand or shooting action, name the characters, describe the setting, and choose a visual style.
+2. **Choreography:** Add action beats in order, select a camera angle for each beat, and reorder or remove beats.
+3. **Preview:** Play the action beats sequentially on the simple 2D placeholder stage and set a total clip duration from 5–15 seconds.
+4. **Flow prompt:** Review and copy a continuity-focused text prompt to paste into Google Flow.
 
 ## Run locally
 
@@ -16,17 +15,19 @@ Open `index.html` in a modern browser. No build step or external dependencies ar
 
 ## Publish with GitHub Pages
 
-1. Open this repository on GitHub.
-2. Select **Settings**, then **Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then save.
-5. Return to the Pages settings to see the published site URL when deployment finishes.
+This project is published from the repository root on the `main` branch. GitHub Pages automatically rebuilds when changes are pushed to the branch.
+
+## Important limitations
+
+- The stage is a simple 2D placeholder preview, not a full character animation system or editable 3D environment.
+- The app does not generate or export video files.
+- The Flow prompt is text guidance that the user copies into Google Flow. Video generation happens in Flow.
+- Character names and the setting are prompt inputs; detailed visual character references should also be supplied in the video-generation tool for stronger consistency.
 
 ## Roadmap
 
-1. Improve 2D character rigs and choreography.
-2. Add editable scene timing and per-beat character positions.
-3. Add a real 3D stage and camera using Three.js.
-4. Package a desktop build.
-
-This is an early visual prototype. The fighters are simple CSS placeholders; the app does not yet render full-body 3D models or generate video. The Google Flow feature creates a text prompt for you to paste into Flow.
+1. Improve 2D character rigs, movement, and action reactions.
+2. Add per-beat character positioning and more precise timing.
+3. Add a real 3D stage, characters, and cameras using Three.js.
+4. Explore video export and direct video-generation integrations.
+5. Package a desktop build.
