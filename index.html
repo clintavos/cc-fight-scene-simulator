@@ -1,148 +1,155 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#10131d" />
-    <title>C&amp;C Fight Scene Simulator</title>
-    <link rel="stylesheet" href="./style.css" />
-  </head>
-  <body>
-    <div class="app-shell">
-      <header class="topbar">
-        <div class="brand-mark">C&amp;C</div>
-        <div class="brand-copy">
-          <h1>Fight Scene Simulator</h1>
-          <p>Build, stage, and preview your action scenes</p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10131d" />
+  <title>C&C Fight Scene Simulator</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">C&amp;C</div>
+      <div class="brand-copy">
+        <h1>Fight Scene Simulator</h1>
+        <p>Plan the action. Preview the sequence. Create your Flow prompt.</p>
+      </div>
+      <div class="topbar-tag">GUIDED BUILDER · 2D PREVIEW</div>
+    </header>
+
+    <section class="step-navigation" aria-label="Scene creation steps">
+      <button class="step-tab active" data-step="0"><span>1</span><b>Setup</b><small>Characters &amp; setting</small></button>
+      <div class="step-connector"></div>
+      <button class="step-tab" data-step="1"><span>2</span><b>Choreography</b><small>Build the action</small></button>
+      <div class="step-connector"></div>
+      <button class="step-tab" data-step="2"><span>3</span><b>Preview</b><small>Watch your scene</small></button>
+      <div class="step-connector"></div>
+      <button class="step-tab" data-step="3"><span>4</span><b>Flow prompt</b><small>Copy your instructions</small></button>
+    </section>
+
+    <main class="workspace">
+      <section class="builder-panel panel">
+        <div class="panel-heading">
+          <span class="eyebrow" id="stepEyebrow">STEP 1 OF 4</span>
+          <h2 id="stepTitle">Set up your scene</h2>
+          <p id="stepDescription">Start with the characters and where the action takes place.</p>
         </div>
-        <div class="topbar-tag">2D PROTOTYPE</div>
-      </header>
 
-      <main class="workspace">
-        <aside class="panel controls-panel">
-          <div class="panel-heading">
-            <span class="eyebrow">SCENE CONTROLS</span>
-            <h2>Action setup</h2>
-          </div>
-
-          <label class="field-label" for="sceneType">Scene type</label>
+        <section class="step-pane active" data-pane="0">
+          <label class="field-label" for="sceneType">What kind of scene are you making?</label>
           <select id="sceneType">
             <option value="fight">Hand-to-hand fight</option>
-            <option value="shootout">Shooting scene</option>
-          </select>
-
-          <label class="field-label" for="actionSelect">Action</label>
-          <select id="actionSelect">
-            <option value="punch">Punch</option>
-            <option value="kick">Kick</option>
-            <option value="block">Block</option>
-            <option value="dodge">Dodge</option>
-            <option value="counter">Counter</option>
-            <option value="throw">Throw</option>
-            <option value="aim">Aim</option>
-            <option value="shoot">Shoot</option>
-            <option value="reload">Reload</option>
-            <option value="cover">Take cover</option>
+            <option value="shootout">Shooting / tactical action</option>
           </select>
 
           <div class="two-fields">
             <div>
-              <label class="field-label" for="actorName">Hero</label>
-              <input id="actorName" value="HERO" maxlength="16" />
+              <label class="field-label" for="actorName">Hero / main character</label>
+              <input id="actorName" value="HERO" maxlength="32" placeholder="Example: Billy" />
             </div>
             <div>
-              <label class="field-label" for="enemyName">Opponent</label>
-              <input id="enemyName" value="ENEMY" maxlength="16" />
+              <label class="field-label" for="enemyName">Opponent / enemy</label>
+              <input id="enemyName" value="ENEMY" maxlength="32" placeholder="Example: Alien soldier" />
             </div>
           </div>
 
-          <label class="field-label" for="duration">Scene duration <strong id="durationValue">10 sec</strong></label>
-          <input id="duration" type="range" min="5" max="15" value="10" />
+          <label class="field-label" for="environment">Where does the scene happen?</label>
+          <input id="environment" value="A dimly lit industrial training arena" maxlength="120" placeholder="Example: Jungle base at night" />
+          <p class="field-help">Describe the location in a few words. Flow can use this as part of the scene setting.</p>
 
-          <label class="field-label" for="cameraSelect">Camera view</label>
-          <select id="cameraSelect">
-            <option value="wide">Wide shot</option>
-            <option value="close">Close-up</option>
-            <option value="over">Over-shoulder</option>
-            <option value="low">Low angle</option>
-            <option value="reaction">Enemy reaction</option>
+          <label class="field-label" for="visualStyle">Visual style</label>
+          <select id="visualStyle">
+            <option value="2D animated game style">2D animated game style</option>
+            <option value="3D cinematic game style">3D cinematic game style</option>
+            <option value="realistic live-action cinematic style">Realistic live-action cinematic style</option>
+            <option value="retro  pixel-art game style">Retro pixel-art game style</option>
           </select>
 
-          <div class="button-stack">
-            <button class="primary-button" id="playButton">▶ Play scene</button>
-            <button class="secondary-button" id="stepButton">Run action</button>
-            <button class="ghost-button" id="resetButton">↺ Reset positions</button>
-          </div>
-
-          <div class="tip-box">
-            <strong>Prototype controls</strong>
-            <p>Choose an action and camera, then run it to preview a short animated beat. Drag the characters to reposition them.</p>
-          </div>
-        </aside>
-
-        <section class="stage-column">
-          <div class="stage-toolbar">
-            <div>
-              <span class="eyebrow">PREVIEW STAGE</span>
-              <h2 id="stageTitle">Hand-to-hand fight</h2>
-            </div>
-            <span class="live-indicator"><i></i> READY</span>
-          </div>
-          <div class="stage-frame" id="stageFrame">
-            <div class="stage-grid"></div>
-            <div class="camera-label" id="cameraLabel">WIDE SHOT</div>
-            <div class="scene-caption" id="sceneCaption">Set your action and press Run action</div>
-            <div class="fighter hero" id="hero" draggable="false">
-              <div class="fighter-shadow"></div>
-              <div class="head"><span class="visor"></span></div>
-              <div class="torso"></div>
-              <div class="arm arm-back"></div>
-              <div class="arm arm-front"></div>
-              <div class="leg leg-back"></div>
-              <div class="leg leg-front"></div>
-              <span class="fighter-name" id="heroLabel">HERO</span>
-            </div>
-            <div class="fighter enemy" id="enemy" draggable="false">
-              <div class="fighter-shadow"></div>
-              <div class="head"><span class="visor"></span></div>
-              <div class="torso"></div>
-              <div class="arm arm-back"></div>
-              <div class="arm arm-front"></div>
-              <div class="leg leg-back"></div>
-              <div class="leg leg-front"></div>
-              <span class="fighter-name" id="enemyLabel">ENEMY</span>
-            </div>
-            <div class="impact-flash" id="impactFlash">!</div>
-          </div>
-          <div class="timeline-panel">
-            <div class="timeline-heading">
-              <div><span class="eyebrow">SCENE TIMELINE</span><h3>Action sequence</h3></div>
-              <span id="timeReadout">00:00 / 00:10</span>
-            </div>
-            <div class="timeline-track"><div class="timeline-progress" id="timelineProgress"></div></div>
-            <div class="timeline-markers"><span>START</span><span>MIDDLE</span><span>END</span></div>
-          </div>
-          <div class="status-bar"><span id="statusText">Ready to build your first scene.</span><span>PROJECT: UNTITLED SCENE</span></div>
+          <div class="tip-box"><strong>Good to know</strong><p>Use short, clear character names. Keep the same names and appearance descriptions when you create reference images in Google Flow.</p></div>
         </section>
 
-        <aside class="panel sequence-panel">
-          <div class="panel-heading">
-            <span class="eyebrow">SHOT BUILDER</span>
-            <h2>Scene beats</h2>
+        <section class="step-pane" data-pane="1" hidden>
+          <div class="instruction-card"><span class="instruction-number">1</span><div><strong>Add one action at a time</strong><p>Choose what happens, select a camera angle, then add it to your scene list.</p></div></div>
+          <label class="field-label" for="actionSelect">What happens in this beat?</label>
+          <select id="actionSelect"></select>
+          <label class="field-label" for="cameraSelect">Camera angle for this beat</label>
+          <select id="cameraSelect">
+            <option value="Wide shot">Wide shot — show both characters</option>
+            <option value="Medium shot">Medium shot — show the main action</option>
+            <option value="Close-up">Close-up — focus on the impact or expression</option>
+            <option value="Over-the-shoulder shot">Over-the-shoulder — see past one character</option>
+            <option value="Low-angle shot">Low angle — dramatic perspective</option>
+            <option value="Enemy reaction shot">Enemy reaction — focus on the opponent</option>
+          </select>
+          <button class="primary-button add-action-button" id="addBeatButton">＋ Add action to my scene</button>
+          <div class="list-heading"><div><span class="eyebrow">YOUR ACTION SEQUENCE</span><h3>Scene beats</h3></div><span class="count-pill" id="beatCount">0 actions</span></div>
+          <div class="beat-list" id="beatList"><div class="empty-state">No actions yet. Add your first action above.</div></div>
+          <p class="field-help">Tip: a simple scene with 3–5 clear actions is a good place to start. You can remove and reorder actions later.</p>
+        </section>
+
+        <section class="step-pane" data-pane="2" hidden>
+          <div class="instruction-card"><span class="instruction-number">2</span><div><strong>Preview your action sequence</strong><p>Set the total clip length, then play the beats in order on the stage.</p></div></div>
+          <label class="field-label" for="duration">Total scene duration <strong id="durationValue">10 seconds</strong></label>
+          <input id="duration" type="range" min="5" max="15" step="1" value="10" />
+          <div class="range-labels"><span>5 sec</span><span>15 sec</span></div>
+          <div class="summary-card">
+            <div><span class="eyebrow">SCENE SUMMARY</span><h3 id="summaryTitle">HERO vs. ENEMY</h3><p id="summaryEnvironment">A dimly lit industrial training arena</p></div>
+            <div class="summary-stat"><strong id="summaryBeatCount">0</strong><small>action beats</small></div>
           </div>
-          <p class="muted-copy">Add actions to build a simple sequence.</p>
-          <button class="add-button" id="addBeatButton">＋ Add current action</button>
-          <div class="beat-list" id="beatList">
-            <div class="empty-state" id="emptyState">Your action beats will appear here.</div>
+          <div class="tip-box"><strong>Preview limitation</strong><p>The preview uses simple placeholder characters and timing to help plan the sequence. It is not a finished video or a full 3D animation.</p></div>
+          <button class="primary-button wide-button" id="playButton">▶ Play full sequence</button>
+          <button class="secondary-button wide-button" id="resetButton">↺ Reset character positions</button>
+        </section>
+
+        <section class="step-pane" data-pane="3" hidden>
+          <div class="instruction-card"><span class="instruction-number">3</span><div><strong>Your Google Flow prompt is ready</strong><p>Review the instructions below, copy them, and paste them into Google Flow to begin generating your clips.</p></div></div>
+          <label class="field-label" for="promptOutput">Generated scene prompt</label>
+          <textarea id="promptOutput" rows="13" spellcheck="true"></textarea>
+          <button class="primary-button wide-button" id="copyPromptButton">▣ Copy prompt for Google Flow</button>
+          <p id="copyStatus" class="copy-status" aria-live="polite">The prompt is text instructions only. Google Flow generates the actual video.</p>
+          <button class="text-button" id="editSceneButton">← Go back and edit my scene</button>
+        </section>
+
+        <div class="wizard-footer">
+          <button class="ghost-button" id="backButton" disabled>← Back</button>
+          <span id="stepProgressText">Step 1 of 4</span>
+          <button class="primary-button" id="nextButton">Next: Choreography →</button>
+        </div>
+      </section>
+
+      <aside class="stage-column">
+        <div class="stage-toolbar">
+          <div><span class="eyebrow">LIVE SCENE PREVIEW</span><h2 id="stageTitle">Hand-to-hand fight</h2></div>
+          <span class="live-indicator"><i></i><span id="stageState">READY</span></span>
+        </div>
+        <div class="stage-frame" id="stageFrame">
+          <div class="stage-grid"></div>
+          <div class="camera-label" id="cameraLabel">WIDE SHOT</div>
+          <div class="scene-caption" id="sceneCaption">Your scene preview will appear here</div>
+          <div class="fighter hero" id="hero" draggable="false">
+            <div class="fighter-shadow"></div><div class="head"><span class="visor"></span></div><div class="torso"></div>
+            <div class="arm arm-back"></div><div class="arm arm-front"></div><div class="leg leg-back"></div><div class="leg leg-front"></div>
+            <span class="fighter-name" id="heroLabel">HERO</span>
           </div>
-          <div class="sequence-footer">
-            <button class="secondary-button full-width" id="copyPromptButton">Copy Flow prompt</button>
-            <p id="copyStatus" class="copy-status">Creates a text prompt for Google Flow.</p>
+          <div class="fighter enemy" id="enemy" draggable="false">
+            <div class="fighter-shadow"></div><div class="head"><span class="visor"></span></div><div class="torso"></div>
+            <div class="arm arm-back"></div><div class="arm arm-front"></div><div class="leg leg-back"></div><div class="leg leg-front"></div>
+            <span class="fighter-name" id="enemyLabel">ENEMY</span>
           </div>
-        </aside>
-      </main>
-      <footer> C&amp;C TECHNOLOGY <span>•</span> EARLY DEVELOPMENT BUILD</footer>
-    </div>
-    <script src="./app.js"></script>
-  </body>
+          <div class="impact-flash" id="impactFlash">!</div>
+        </div>
+        <div class="timeline-panel">
+          <div class="timeline-heading"><div><span class="eyebrow">SCENE TIMELINE</span><h3 id="timelineTitle">Ready to preview</h3></div><span id="timeReadout">00:00 / 00:10</span></div>
+          <div class="timeline-track"><div class="timeline-progress" id="timelineProgress"></div></div>
+          <div class="timeline-markers"><span>START</span><span>MIDDLE</span><span>END</span></div>
+        </div>
+        <div class="stage-note"><span class="note-icon">i</span><p>You can drag the placeholder characters around the stage to change their starting positions.</p></div>
+        <div class="status-bar"><span id="statusText">Start by setting up your scene.</span><span>C&amp;C TECHNOLOGY</span></div>
+      </aside>
+    </main>
+    <footer> C&amp;C TECHNOLOGY <span>•</span> GUIDED SCENE BUILDER</footer>
+  </div>
+  <script src="./app.js"></script>
+</body>
 </html>
